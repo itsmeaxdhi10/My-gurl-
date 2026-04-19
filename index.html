@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+    }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: white;
+      color: #ff4d6d;
+    }
+
+    #no {
+      background: black;
+      color: white;
+      position: absolute;
+    }
+
+    .teddy {
+      font-size: 60px;
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: fall 3s linear;
+    }
+
+    @keyframes fall {
+      0% { top: 0; opacity: 1; }
+      100% { top: 100vh; opacity: 0; }
+    }
+
+    /* 💥 LOVE BLAST */
+    #blast {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 50px;
+      font-weight: bold;
+      opacity: 0;
+      text-shadow: 0 0 20px white;
+      transition: 0.5s;
+    }
+
+    .showBlast {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 1;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- 🎬 LOADING -->
+<div id="loading" class="center">
+  <div class="teddy">🐻💖</div>
+  <h1 id="loadingText">Ponaah… checking your cuteness 😌</h1>
+</div>
+
+<!-- 💖 MAIN -->
+<div id="main" class="center" style="display:none;">
+  <div class="teddy">🐱💖</div>
+  <h1 id="question">Ameyaa, will you be mine? 💖</h1>
+
+  <button id="yes" onclick="yesClick()">YES 😍</button>
+  <button id="no" onmouseover="moveNo()">NO 😏</button>
+</div>
+
+<!-- 💥 LOVE TEXT -->
+<div id="blast">I LOVE YOU ❤️</div>
+
+<audio autoplay loop>
+  <source src="https://www.fesliyanstudios.com/play-mp3/387" type="audio/mp3">
+</audio>
+
+<script>
+
+// LOADING TEXT FLOW
+let texts = [
+  "Analyzing smile 😊",
+  "Counting cuteness 💖",
+  "Still loading… 😏",
+  "Almost done ⏳"
+];
+
+let i = 0;
+
+let interval = setInterval(() => {
+  document.getElementById("loadingText").innerText = texts[i];
+  i++;
+
+  if(i === texts.length) {
+    clearInterval(interval);
+
+    setTimeout(() => {
+      document.getElementById("loadingText").innerText =
+        "Result: Unlimited 💖♾️";
+
+      setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("main").style.display = "block";
+      }, 2000);
+
+    }, 1000);
+  }
+
+}, 1500);
+
+
+// YES CLICK 💥
+function yesClick() {
+
+  document.getElementById("main").style.display = "none";
+
+  let blast = document.getElementById("blast");
+  blast.classList.add("showBlast");
+
+  setTimeout(() => {
+    blast.innerText = "Ponaah ❤️ You are mine 😌";
+  }, 1500);
+}
+
+
+// NO ESCAPE 😏
+function moveNo() {
+  const btn = document.getElementById("no");
+  btn.style.top = Math.random() * window.innerHeight + "px";
+  btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+
+// FLOATING HEARTS 💖
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerText = "💖";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 3000);
+}, 400);
+
+</script>
+
+</body>
+</html>
